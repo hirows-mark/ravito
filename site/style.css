@@ -88,3 +88,14 @@ details{border-top:1px solid var(--trait)}summary{cursor:pointer;padding:13px 0;
 @keyframes trace{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}@keyframes avance{from{offset-distance:0}to{offset-distance:100%}}@keyframes etape{to{fill:var(--rose)}}
 @media(prefers-reduced-motion:reduce){.att *{animation-duration:.01s!important;animation-delay:0s!important}}
 .vid{display:inline-flex;align-items:center;font-size:.9rem;margin-bottom:6px}
+#ouv{position:fixed;inset:0;z-index:50;background:var(--nuit);display:grid;place-content:center;justify-items:center;gap:6px;overflow:hidden;animation:entre .4s 1.75s ease-in both}
+#ouv svg{width:min(78vw,320px);overflow:visible}#ouv path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#ouv .rues path{stroke:var(--bloc);stroke-width:12}#ouv .route{stroke:var(--rose);stroke-width:10;stroke-dasharray:100;animation:trace .8s .1s ease-in-out both}
+#ouv .goutte{fill:var(--or);stroke:#fff;stroke-width:5}#ouv .fourche{stroke:var(--nuit);stroke-width:6}
+.chute{transform-box:fill-box;transform-origin:50% 100%;animation:tombe .55s .7s cubic-bezier(.3,.9,.4,1) both}
+.onde{fill:none;stroke:var(--or);stroke-width:4;transform-box:fill-box;transform-origin:center;animation:onde .6s 1s ease-out both}
+#ouv b{font:400 54px/1 Lilita,sans-serif;animation:titre .35s 1.05s ease-out both}
+@keyframes tombe{0%{transform:translateY(-260px);opacity:0}30%{opacity:1}60%{transform:none}75%{transform:scale(1.12,.86)}100%{transform:none}}
+@keyframes onde{0%{transform:scale(.3);opacity:1}100%{transform:scale(2.4);opacity:0}}@keyframes titre{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+@keyframes entre{to{transform:scale(1.5);opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#ouv *{animation:none}.onde{display:none}#ouv{animation:fondu .2s .6s both}@keyframes fondu{to{opacity:0;visibility:hidden}}}
