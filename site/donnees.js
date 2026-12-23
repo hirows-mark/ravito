@@ -112,6 +112,18 @@ export function paliers(p) {
   return l;
 }
 
+// Perte moyenne en kg par semaine : médiane des pentes entre les pesées des 28 derniers jours, pour qu'une pesée ratée ne fausse pas la lecture.
+export function tendance(l) {
+  if (!l.length) return null; const fin = l.at(-1)[0], v = l.filter(([d]) => ecart(d, fin) <= 28); if (v.length < 3 || ecart(v[0][0], fin) < 13) return null;
+  const s = []; v.forEach(([a, p], i) => v.slice(i + 1).forEach(([b, q]) => { const e = ecart(a, b); if (e >= 3) s.push((p - q) / e * 7); })); s.sort((a, b) => a - b);
+  const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+// Bilan de chaque saison commencée. Une saison refaite en cours de route s'arrête où la suivante commence.
+export const saisons = (progs, days, auj) => progs.filter(p => p.start <= auj).map((p, i, t) => {
+  const n = Math.min(28, ecart(p.start, auj) + 1, t[i + 1] ? ecart(p.start, t[i + 1].start) : 28), j = Array.from({ length: n }, (_, k) => days[plus(p.start, k)] || {});
+  return { start: p.start, n, repas: j.filter(valide).length, seances: j.filter(x => x.s).length, missions: j.filter(x => x.c).length };
+});
+
 /* Portions : on ajuste d'abord les féculents, puis l'ensemble si nécessaire. */
 const FEC = ['pdt', 'pates', 'riz', 'pain', 'avoine', 'lent'];
 const DESSERT = [['choco', 20], ['pomme', 150]];

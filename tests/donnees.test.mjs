@@ -84,3 +84,12 @@ test('le calendrier continue quand la saison est refaite, et garde les missions 
   p[1].sem[0].j[0].c = 'velo'; D.calendrier(p, { '2026-03-12': { c: 1 } }, '2026-03-12');
   assert.equal(c(1)[0], 'velo'); assert.equal(c(1)[1], D.CALENDRIER[11]); assert.deepEqual(c(2), D.CALENDRIER.slice(38, 66)); assert.deepEqual(c(0), D.CALENDRIER.slice(0, 28));
 });
+test('tendance : résiste à une pesée ratée, et attend assez de mesures', () => {
+  const l = [150, 149.3, 148.6, 147.9, 147.2].map((p, i) => [D.plus('2026-03-02', i * 7), p]); assert.ok(Math.abs(D.tendance(l) - .7) < .01);
+  const r = structuredClone(l); r[4][1] = 151; assert.ok(D.tendance(r) > .2 && D.tendance(r) < .9, String(D.tendance(r)));
+  assert.equal(D.tendance(l.slice(0, 2)), null); assert.equal(D.tendance([]), null); assert.equal(D.tendance([['2026-03-02', 150], ['2026-03-03', 149], ['2026-03-05', 149]]), null);
+});
+test('bilan par saison', () => {
+  const p = ['2026-03-02', '2026-03-12'].map(start => ({ start })), d = { '2026-03-02': { m: { 0: 1, 1: 1, 2: 1 }, s: 1 }, '2026-03-12': { c: 1 } }, b = D.saisons(p, d, '2026-03-14');
+  assert.deepEqual(b.map(x => [x.n, x.repas, x.seances, x.missions]), [[10, 1, 1, 0], [3, 0, 0, 1]]); assert.equal(D.saisons(p, d, '2026-06-01')[1].n, 28);
+});
