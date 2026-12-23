@@ -17,6 +17,14 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="ouv" aria-hidden="true">
+<svg viewBox="0 0 300 300"><g class="rues"><path d="M-20 92L320 38M-20 196L320 142M-20 300L320 246M62 -10L112 310M172 -10L222 310M272 -10L322 310"/></g><path class="route" pathLength="100" d="M20 294L98 275L79 180L189 163"/><ellipse class="onde" cx="189" cy="163" rx="26" ry="12"/><g class="chute"><path class="goutte" d="M189 163C174 137 153 122 153 97a36 36 0 0172 0c0 25-21 40-36 66z"/><path class="fourche" d="M179 80v11a10 10 0 0020 0V80M189 80v36"/></g></svg>
+<b>Ravito</b>
+</div>
+<script>
+// Une seule fois par ouverture. Un toucher la passe, et le CSS la retire même si ce script échoue.
+{ const o = document.getElementById('ouv'); let vu; try { vu = sessionStorage.ouv; sessionStorage.ouv = 1; } catch {} if (vu) o.remove(); else { o.onclick = () => o.remove(); o.onanimationend = e => { if (e.target === o) o.remove(); }; } }
+</script>
 <main id="app"></main>
 <div id="minuteur" hidden></div>
 <nav id="nav" hidden></nav>
