@@ -136,27 +136,62 @@ const DOUX = 'À ton rythme, en gardant assez de souffle pour parler.';
 export const DEFIS = {
   marche10: { t: 'Marche 10 minutes après un repas', d: DOUX, n: 1, m: 10 }, marche: { t: 'Marche 15 minutes après un repas', d: DOUX, n: 1, m: 15 },
   pause: { t: 'Marche 2 minutes entre deux parties, cinq fois', d: 'Lance le minuteur à chaque pause, même dans l’appartement.', n: 1, m: 2 },
-  chaise: { t: 'Lève-toi d’une chaise, 3 séries de 8', d: 'Chaise contre un mur, descends doucement. Aide-toi des mains si besoin. Une minute de repos entre les séries.', n: 1 },
-  mur: { t: 'Pompes contre un mur, 3 séries de 8', d: 'Mains à hauteur d’épaules, corps droit. Plus tes pieds sont près du mur, plus c’est facile.', n: 1 },
+  chaise: { t: 'Lève-toi d’une chaise, 3 séries de 8', d: 'Chaise contre un mur, descends doucement. Aide-toi des mains si besoin. Une minute de repos entre les séries.', n: 1, v: 'NXdv3SpVXcc' },
+  mur: { t: 'Pompes contre un mur, 3 séries de 8', d: 'Mains à hauteur d’épaules, corps droit. Plus tes pieds sont près du mur, plus c’est facile.', n: 1, v: 'emhF1efZ-38' },
   place: { t: 'Marche sur place pendant 5 minutes', d: 'Balance les bras et lève les genoux à la hauteur qui te convient.', n: 1, m: 5 },
   musique: { t: 'Marche le temps de quatre chansons', d: 'Choisis ta playlist avant de sortir.', n: 1 },
-  epaules: { t: 'Réveille tes épaules et ton dos, 8 minutes', d: 'Cercles d’épaules, bras vers le plafond, rotations lentes du buste. Aucun geste ne doit faire mal.', n: 1, m: 8 },
-  gainage: { t: 'Gainage contre un mur, 4 fois 20 secondes', d: 'Avant-bras sur le mur, pieds en arrière, ventre serré. Continue de respirer.', n: 1 },
-  danse: { t: 'Danse pendant 10 minutes', d: 'Dans ta chambre, sans témoin, ça compte aussi.', n: 1, m: 10 },
+  epaules: { t: 'Réveille tes épaules et ton dos, 8 minutes', d: 'Cercles d’épaules, bras vers le plafond, rotations lentes du buste. Aucun geste ne doit faire mal.', n: 1, m: 8, v: 'v9Jhass4RDc' },
+  gainage: { t: 'Gainage contre un mur, 4 fois 20 secondes', d: 'Avant-bras sur le mur, pieds en arrière, ventre serré. Continue de respirer.', n: 1, v: '-0hmwo-OHtQ' },
+  danse: { t: 'Danse pendant 10 minutes', d: 'Dans ta chambre, sans témoin, ça compte aussi.', n: 1, m: 10, v: '5uDkkt7r9fA' },
   bouteilles: { t: 'Porte deux bouteilles d’eau, 6 allers-retours', d: 'Une bouteille dans chaque main, dos droit, dans le couloir ou le salon.', n: 1 },
   mollets: { t: 'Monte sur la pointe des pieds, 3 séries de 12', d: 'Mains posées sur une table ou un mur. Redescends lentement.', n: 1 },
   trajet: { t: 'Fais un trajet à pied au lieu de la voiture', d: 'Même court. Tu peux aussi te garer plus loin ou descendre un arrêt plus tôt.', n: 1 },
-  etire: { t: 'Étire-toi pendant 10 minutes', d: 'Mollets, cuisses, hanches, dos, épaules. Tiens 20 secondes par étirement, sans forcer.', n: 1, m: 10 },
+  etire: { t: 'Étire-toi pendant 10 minutes', d: 'Mollets, cuisses, hanches, dos, épaules. Tiens 20 secondes par étirement, sans forcer.', n: 1, m: 10, v: 'vLMOfqvaX3Y' },
   marche20: { t: 'Marche 20 minutes sans t’arrêter', d: DOUX, n: 2, m: 20 }, marche30: { t: 'Marche 30 minutes dans la journée', d: 'En une fois, ou en trois fois 10 minutes.', n: 2 },
   rythme: { t: 'Marche 15 minutes en changeant de rythme', d: 'Une minute rapide, deux minutes tranquilles, cinq fois.', n: 2, m: 15 },
-  chaise2: { t: 'Lève-toi d’une chaise, 3 séries de 12', d: 'Essaie sans les mains. Garde les genoux dans l’axe des pieds.', n: 2 },
-  mur2: { t: 'Pompes contre un mur, 3 séries de 12', d: 'Recule un peu les pieds si la dernière série est facile.', n: 2 },
+  chaise2: { t: 'Lève-toi d’une chaise, 3 séries de 12', d: 'Essaie sans les mains. Garde les genoux dans l’axe des pieds.', n: 2, v: 'NXdv3SpVXcc' },
+  mur2: { t: 'Pompes contre un mur, 3 séries de 12', d: 'Recule un peu les pieds si la dernière série est facile.', n: 2, v: 'emhF1efZ-38' },
   escalier: { t: 'Monte cinq étages dans la journée', d: 'En plusieurs fois, une main sur la rampe. Genoux sensibles ? Marche 15 minutes à la place.', n: 2 },
-  boxe: { t: 'Boxe dans le vide, 5 rounds d’une minute', d: 'Poings légers, pieds bien posés, 30 secondes de pause entre les rounds.', n: 2, m: 1 },
+  boxe: { t: 'Boxe dans le vide, 5 rounds d’une minute', d: 'Poings légers, pieds bien posés, 30 secondes de pause entre les rounds.', n: 2, m: 1, v: 'bQeSUBjOlN8' },
   velo: { t: 'Fais 15 minutes de vélo', d: 'Dehors ou en salle, sans forcer. Pas de vélo ? Marche 15 minutes.', n: 2, m: 15 },
-  pont: { t: 'Pont fessier, 3 séries de 10', d: 'Allongé sur ton lit ou un tapis, pieds à plat, monte le bassin puis redescends lentement.', n: 2 },
+  pont: { t: 'Pont fessier, 3 séries de 10', d: 'Allongé sur ton lit ou un tapis, pieds à plat, monte le bassin puis redescends lentement.', n: 2, v: 'm7qQiAUcWaE' },
+  marche25: { t: 'Marche 25 minutes sans t’arrêter', d: DOUX, n: 2, m: 25 },
+  copain: { t: 'Marche 20 minutes avec quelqu’un', d: 'Un ami, la famille, ou un pote au téléphone pendant que tu marches.', n: 2, m: 20 },
+  place2: { t: 'Marche active à la maison, 10 minutes', d: 'Suis la vidéo ou marche sur place en balançant les bras.', n: 2, m: 10, v: '-d3G4cohfMo' },
+  equilibre: { t: 'Équilibre sur une jambe, 5 fois 20 secondes', d: 'De chaque côté, près d’un mur pour te rattraper. Garde une main posée si besoin.', n: 2, v: '8KPDu9JSHRs' },
+  gainage2: { t: 'Gainage contre un mur, 4 fois 30 secondes', d: 'Avant-bras sur le mur, ventre serré, sans bloquer ta respiration.', n: 2, v: '-0hmwo-OHtQ' },
+  mollets2: { t: 'Monte sur la pointe des pieds, 3 séries de 15', d: 'Mains posées sur un mur. Tiens une seconde en haut et redescends lentement.', n: 2 },
+  cote: { t: 'Pas de côté, 4 fois 30 secondes', d: 'Petits pas à droite puis à gauche, genoux souples, pieds près du sol.', n: 2 },
+  circuit: { t: 'Circuit maison, 3 tours', d: 'À chaque tour : 8 levers de chaise, 8 pompes contre un mur, 30 secondes de marche sur place. Repose-toi une minute entre les tours.', n: 2 },
+  chaise3: { t: 'Lève-toi d’une chaise, 4 séries de 12', d: 'Chaise contre un mur. Descends en trois secondes, remonte normalement.', n: 3, v: 'NXdv3SpVXcc' },
+  table: { t: 'Pompes sur un plan de travail, 3 séries de 8', d: 'Appui fixé et solide, jamais une table qui peut glisser. Trop dur ? Reviens contre le mur.', n: 3 },
+  table2: { t: 'Pompes sur un plan de travail, 3 séries de 12', d: 'Appui fixé et solide, corps droit. Finis contre le mur si tu fatigues.', n: 3 },
+  pont2: { t: 'Pont fessier, 3 séries de 15', d: 'Tiens une seconde en haut, puis redescends lentement.', n: 3, v: 'm7qQiAUcWaE' },
+  rythme2: { t: 'Marche 20 minutes en changeant de rythme', d: 'Deux minutes rapides, deux minutes tranquilles, cinq fois.', n: 3, m: 20 },
+  danse15: { t: 'Danse pendant 15 minutes', d: 'Commence par la vidéo, puis finis sur ta playlist.', n: 3, m: 15, v: '5uDkkt7r9fA' },
+  boxe2: { t: 'Boxe dans le vide, 8 rounds d’une minute', d: 'Poings légers, pieds bien posés, 30 secondes de pause entre les rounds.', n: 3, m: 1, v: 'bQeSUBjOlN8' },
+  balade: { t: 'Explore un nouveau parcours, 30 minutes à pied', d: 'Un quartier ou un parc que tu ne connais pas, à ton rythme.', n: 3, m: 30 },
+  circuit2: { t: 'Circuit maison, 4 tours', d: 'À chaque tour : 10 levers de chaise, 10 pompes contre un mur, 30 secondes de marche sur place. Repose-toi une minute entre les tours.', n: 3 },
+  marche40: { t: 'Marche 40 minutes dans la journée', d: 'En une fois, ou en deux fois 20 minutes.', n: 3 },
 };
-export const missions = n => Object.keys(DEFIS).filter(k => DEFIS[k].n === n);
+// Une ligne par semaine. Après la douzième, on reprend à la cinquième.
+export const CALENDRIER = `marche10 chaise etire place mur musique epaules
+marche mollets danse gainage pause bouteilles etire
+marche20 chaise mur epaules rythme trajet etire
+boxe marche20 chaise2 pont danse velo etire
+marche20 mur2 equilibre place2 chaise2 copain etire
+rythme gainage2 boxe epaules marche30 mollets2 etire
+marche25 pont mur2 danse escalier equilibre epaules
+circuit marche30 etire boxe cote velo epaules
+marche25 table chaise3 epaules rythme2 equilibre etire
+boxe2 marche30 pont2 etire place2 gainage2 epaules
+balade circuit epaules table2 danse15 mollets2 etire
+circuit2 epaules boxe2 velo table2 etire marche40`.split(/\s+/);
+export const mission = n => CALENDRIER[n < 84 ? n : 28 + (n - 28) % 56];
+// Place les missions à partir d'une date. Une saison refaite en cours de route continue le calendrier, une pause ne fait rien sauter.
+export function calendrier(progs, days, des) {
+  let r = 0; progs.forEach((p, i) => { if (i) r += Math.min(28, ecart(progs[i - 1].start, p.start)); p.sem.forEach((s, w) => s.j.forEach((x, d) => { const n = w * 7 + d, date = plus(p.start, n); if (!DEFIS[x.c] || date >= des && !days[date]?.c) x.c = mission(r + n); })); });
+}
 
 /* Défis de la semaine. Ceux marqués « vieux » ne servent plus qu'à relire les anciennes semaines. */
 export const HEBDO = {
@@ -174,12 +209,12 @@ export function composer(o) {
   let x = o.graine || 1; const al = () => (x = x * 16807 % 2147483647) / 2147483647;
   const ds = permis('d', o.non), ps = permis('p', o.non); if (ds.length < 4) return null;
   const cout = k => macros(ingr(k, o)).e, moy = ds.reduce((a, k) => a + cout(k), 0) / ds.length, serre = { 50: 1.6, 65: .8 }[o.budget] || .1;
-  const mel = l => l.map(k => [al(), k]).sort((a, b) => a[0] - b[0]).map(x => x[1]), un = mel(missions(1)), defis = [...un, ...mel([...missions(2), ...un.slice(0, 5)])], heb = SEMAINES(o.seances), vus = [], sem = [];
+  const heb = SEMAINES(o.seances), vus = [], sem = [];
   for (let w = 0; w < 4; w++) { const j = [];
     for (let d = 0; d < 7; d++) { let best = null;
       if (d === (o.libre ?? 5)) best = 'libre';
       else { const h = vus.slice(-6), hier = R[vus.at(-1)]?.g; let sc = -1e9; for (const k of ds) { const der = h.lastIndexOf(k); const v = (o.aime?.includes(k) ? 1.6 : 0) - (o.moins?.includes(k) ? 1.4 : 0) - (der >= 0 ? 6 : 0) - vus.filter(z => z === k).length * .9 - (R[k].g === hier ? 1.2 : 0) - (cout(k) - moy) * serre - (R[k].m > (o.temps || 60) ? 1.5 : 0) + (R[k].g === 'poisson' && !j.some(q => R[q.d]?.g === 'poisson') && d > 1 ? 1.2 : 0) + al() * .8; if (v > sc) { sc = v; best = k; } } }
-      vus.push(best); const n = w * 7 + d; j.push({ b: ps.length ? ps[(n + (n / 7 | 0)) % ps.length] : 'bowl', d: best, c: defis[n % defis.length], m: PHRASES[(n + (o.graine || 0)) % PHRASES.length] }); }
+      vus.push(best); const n = w * 7 + d; j.push({ b: ps.length ? ps[(n + (n / 7 | 0)) % ps.length] : 'bowl', d: best, c: mission(n), m: PHRASES[(n + (o.graine || 0)) % PHRASES.length] }); }
     sem.push({ t: QUARTIERS[w], c: CONSEILS[w], h: heb[w], j }); }
   return { sem, src: 'app' };
 }
@@ -187,7 +222,7 @@ export function composer(o) {
 export function verifier(brut, secours, o) {
   const ds = [...permis('d', o.non), 'libre'], ps = permis('p', o.non), txt = (v, m, d) => typeof v === 'string' && v.trim() ? v.trim().slice(0, m) : d;
   if (!Array.isArray(brut?.semaines) || brut.semaines.length !== 4 || brut.semaines.some(s => s?.jours?.length !== 7)) return null;
-  const sem = brut.semaines.map((s, w) => { const z = secours.sem[w]; return { t: QUARTIERS[w], c: txt(s.conseil, 200, z.c), h: hebdos(o.seances).includes(s.defi_semaine) ? s.defi_semaine : z.h, j: s.jours.map((j, d) => { const y = z.j[d]; let di = ds.includes(j.diner) ? j.diner : y.d; if (d === (o.libre ?? 5)) di = 'libre'; else if (di === 'libre') di = y.d; return { b: ps.includes(j.petit_dejeuner) ? j.petit_dejeuner : y.b, d: di, c: DEFIS[j.defi] && (w > 1 || DEFIS[j.defi].n === 1) ? j.defi : y.c, m: txt(j.phrase, 130, y.m) }; }) }; });
+  const sem = brut.semaines.map((s, w) => { const z = secours.sem[w]; return { t: QUARTIERS[w], c: txt(s.conseil, 200, z.c), h: hebdos(o.seances).includes(s.defi_semaine) ? s.defi_semaine : z.h, j: s.jours.map((j, d) => { const y = z.j[d]; let di = ds.includes(j.diner) ? j.diner : y.d; if (d === (o.libre ?? 5)) di = 'libre'; else if (di === 'libre') di = y.d; return { b: ps.includes(j.petit_dejeuner) ? j.petit_dejeuner : y.b, d: di, c: y.c, m: txt(j.phrase, 130, y.m) }; }) }; });
   return { sem, src: 'claude' };
 }
 
@@ -236,9 +271,8 @@ export function bilan(progs, days, auj) {
 
 // Programmes créés avant les missions physiques : on remplace ce qui reste à faire, sans toucher aux XP déjà gagnés.
 export function migrer(progs, days, auj, seances) {
-  const gagne = progs.length ? bilan(progs, days, auj).heb : 0;
+  const gagne = progs.length ? bilan(progs, days, auj).heb : 0; calendrier(progs, days, auj);
   for (const p of progs) p.sem.forEach((s, w) => {
-    const l = [...missions(1), ...missions(2)]; s.j.forEach((x, d) => { if (!DEFIS[x.c]) x.c = w < 2 ? l[w * 7 + d] : l[9 + (w - 2) * 7 + d]; });
     const h = HEBDO[s.h]; if (h && !h.vieux) return; const debut = plus(p.start, w * 7), courante = debut <= auj && plus(debut, 6) >= auj;
     if (!h || debut > auj || courante && gagne < h.n) s.h = SEMAINES(seances)[w];
   });

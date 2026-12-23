@@ -87,3 +87,4 @@ details{border-top:1px solid var(--trait)}summary{cursor:pointer;padding:13px 0;
 .pion{offset-path:path("M30 196L96 178L84 112L158 98L206 150L270 62");offset-rotate:0deg;animation:avance 2.8s ease-in-out both}.pion circle{fill:var(--or);stroke:#fff;stroke-width:4}.pion path{stroke:var(--nuit);stroke-width:4}
 @keyframes trace{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}@keyframes avance{from{offset-distance:0}to{offset-distance:100%}}@keyframes etape{to{fill:var(--rose)}}
 @media(prefers-reduced-motion:reduce){.att *{animation-duration:.01s!important;animation-delay:0s!important}}
+.vid{display:inline-flex;align-items:center;font-size:.9rem;margin-bottom:6px}

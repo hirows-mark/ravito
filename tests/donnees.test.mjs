@@ -65,7 +65,7 @@ test('les courses couvrent les repas de la période', () => {
 });
 
 test('missions physiques : douces au début, sans doublon dans la semaine', () => {
-  for (const seances of [0, 2, 5]) { const pr = D.composer(opt([], { seances })); pr.sem.forEach((s, w) => { assert.equal(new Set(s.j.map(j => j.c)).size, 7); assert.ok(s.j.every(j => D.DEFIS[j.c] && (w > 1 || D.DEFIS[j.c].n === 1))); assert.ok(D.hebdos(seances).includes(s.h), s.h); }); }
+  for (const seances of [0, 2, 5]) { const pr = D.composer(opt([], { seances })); pr.sem.forEach((s, w) => { assert.equal(new Set(s.j.map(j => j.c)).size, 7); assert.ok(s.j.every(j => D.DEFIS[j.c] && D.DEFIS[j.c].n <= (w > 1 ? 2 : 1))); assert.ok(D.hebdos(seances).includes(s.h), s.h); }); }
 });
 test('un ancien programme est converti sans perdre d’XP', () => {
   const p = { start: '2026-03-02', ...D.composer(opt()) }, days = {}; p.sem.forEach((s, w) => { s.h = ['eau', 'bilan', 'matin', 'maison'][w]; s.j.forEach(j => j.c = 'ancien'); });
@@ -74,3 +74,13 @@ test('un ancien programme est converti sans perdre d’XP', () => {
 });
 test('chaque recette cuite passe par l’Air Fryer', () => { for (const [k, r] of Object.entries(D.R)) if (r.t !== 'x') { assert.ok(r.a?.length, k); assert.ok(r.s.some(x => x.includes('Air Fryer')), k); assert.ok(!r.s.some(x => /poêle|micro-ondes/i.test(x)), k); } });
 test('chaque plat a sa photo, sa vignette et son crédit', () => { for (const k of [...Object.keys(D.R), 'libre']) { assert.equal(CREDITS[k]?.length, 3, k); for (const d of ['', 'p/']) assert.ok(existsSync(new URL(`../site/photos/${d}${k}.jpg`, import.meta.url)), d + k); } });
+test('calendrier de 84 missions : progressif, sans doublon dans la semaine', () => {
+  assert.equal(D.CALENDRIER.length, 84); assert.deepEqual(new Set(D.CALENDRIER), new Set(Object.keys(D.DEFIS)));
+  for (let w = 0; w < 12; w++) { const s = D.CALENDRIER.slice(w * 7, w * 7 + 7); assert.equal(new Set(s).size, 7); assert.ok(s.every(k => D.DEFIS[k].n <= (w < 2 ? 1 : w < 8 ? 2 : 3)), 'semaine ' + (w + 1)); }
+  for (let n = 0; n < 400; n++) assert.ok(D.DEFIS[D.mission(n)]); for (const x of Object.values(D.DEFIS)) if (x.v) assert.match(x.v, /^[\w-]{11}$/);
+});
+test('le calendrier continue quand la saison est refaite, et garde les missions faites', () => {
+  const f = s => ({ start: s, ...D.composer(opt()) }), p = [f('2026-03-02'), f('2026-03-12'), f('2026-06-01')], c = i => p[i].sem.flatMap(s => s.j.map(j => j.c));
+  p[1].sem[0].j[0].c = 'velo'; D.calendrier(p, { '2026-03-12': { c: 1 } }, '2026-03-12');
+  assert.equal(c(1)[0], 'velo'); assert.equal(c(1)[1], D.CALENDRIER[11]); assert.deepEqual(c(2), D.CALENDRIER.slice(38, 66)); assert.deepEqual(c(0), D.CALENDRIER.slice(0, 28));
+});

@@ -1,6 +1,6 @@
 // Relais entre l'application et Claude. Il garde la clé secrète, vérifie le code d'accès et n'enregistre rien.
 import Anthropic from '@anthropic-ai/sdk';
-import { R, DEFIS, HEBDO, INTERDITS, hebdos, permis, ingr, macros } from '../site/donnees.js';
+import { R, HEBDO, INTERDITS, hebdos, permis, ingr, macros } from '../site/donnees.js';
 
 const garde = (l, ok, max) => Array.isArray(l) ? [...new Set(l)].filter(x => ok.includes(x)).slice(0, max) : [];
 const parmi = (v, l, d) => l.includes(v) ? v : d;
@@ -13,14 +13,14 @@ const obj = p => ({ type: 'object', properties: p, required: Object.keys(p), add
 const rep = (n, p, ref) => Object.fromEntries(Array.from({ length: n }, (_, i) => [p + (i + 1), { $ref: '#/$defs/' + ref }]));
 export function schema(ds, ps, hs = hebdos(5)) {
   return { ...obj(rep(4, 's', 'semaine')), $defs: {
-    jour: obj({ petit_dejeuner: { type: 'string', enum: ps }, diner: { type: 'string', enum: [...ds, 'libre'] }, defi: { type: 'string', enum: Object.keys(DEFIS) }, phrase: { type: 'string' } }),
+    jour: obj({ petit_dejeuner: { type: 'string', enum: ps }, diner: { type: 'string', enum: [...ds, 'libre'] }, phrase: { type: 'string' } }),
     semaine: obj({ conseil: { type: 'string' }, defi_semaine: { type: 'string', enum: hs }, ...rep(7, 'j', 'jour') }),
   } };
 }
 
 const CONSIGNE = `Tu composes un mois de repas pour un adulte qui perd du poids à un rythme modéré, suivi par son médecin. Il aime les jeux vidéo et veut manger des plats qui lui font plaisir.
 
-L'application calcule elle-même les portions, les calories et les courses. Tu choisis uniquement les plats du catalogue, les défis et les textes.
+L'application calcule elle-même les portions, les calories et les courses. Tu choisis uniquement les plats du catalogue, le défi de chaque semaine et les textes.
 
 Fonctionnement : le dîner est cuisiné en double et sert de déjeuner le lendemain. Un même plat revient donc sur deux repas. Un dîner par semaine est « libre ».
 
@@ -31,8 +31,7 @@ Règles de composition :
 - Propose un poisson une fois par semaine si le catalogue le permet.
 - Respecte le budget et le temps de cuisine. Avec un budget serré, privilégie les plats les moins chers.
 - Si la faim vient le matin, choisis surtout des petits-déjeuners aux œufs ou au fromage blanc.
-- Varie les petits-déjeuners. N'utilise pas deux fois la même mission dans une semaine, et alterne marche, renforcement et mobilité.
-- Semaines s1 et s2 : uniquement des missions de niveau 1. Semaines s3 et s4 : mélange les niveaux 1 et 2.
+- Varie les petits-déjeuners.
 - Toutes les recettes se cuisinent à l'Air Fryer. Seuls les pâtes et le riz cuisent à l'eau.
 
 Règles d'écriture :
@@ -44,7 +43,7 @@ Règles d'écriture :
 export function demande(o) {
   const ds = permis('d', o.non), ps = permis('p', o.non), ligne = k => `${k} : ${R[k].n}, ${R[k].g || 'petit-déjeuner'}, ${R[k].m} min, ${macros(ingr(k, { non: o.non })).e.toFixed(2)} €`;
   const dire = { 50: 'serré', 65: 'moyen', 999: 'libre' }, faim = { matin: 'le matin', aprem: "l'après-midi", soir: 'le soir', varie: 'à des moments variables' };
-  return { ds, ps, texte: `Saison ${o.saison}.\nPlats aimés : ${o.aime.filter(k => ds.includes(k)).join(', ') || 'aucun en particulier'}.\nPlats écartés : ${o.moins.filter(k => ds.includes(k)).join(', ') || 'aucun'}.\nBudget : ${dire[o.budget]}. Temps de cuisine le soir : ${o.temps === 60 ? 'peu importe' : o.temps + ' min'}. Séances de sport : ${o.seances} par semaine. Faim surtout ${faim[o.faim]}.\nDîner libre : jour j${o.libre + 1} de chaque semaine.\n\nPetits-déjeuners :\n${ps.map(ligne).join('\n')}\n\nDîners (prix par portion) :\n${ds.map(ligne).join('\n')}\n\nMissions physiques du jour :\n${Object.entries(DEFIS).map(([k, x]) => `${k} (niveau ${x.n}) : ${x.t}`).join('\n')}\n\nDéfis de la semaine :\n${hebdos(o.seances).map(k => `${k} : ${HEBDO[k].t}`).join('\n')}` };
+  return { ds, ps, texte: `Saison ${o.saison}.\nPlats aimés : ${o.aime.filter(k => ds.includes(k)).join(', ') || 'aucun en particulier'}.\nPlats écartés : ${o.moins.filter(k => ds.includes(k)).join(', ') || 'aucun'}.\nBudget : ${dire[o.budget]}. Temps de cuisine le soir : ${o.temps === 60 ? 'peu importe' : o.temps + ' min'}. Séances de sport : ${o.seances} par semaine. Faim surtout ${faim[o.faim]}.\nDîner libre : jour j${o.libre + 1} de chaque semaine.\n\nPetits-déjeuners :\n${ps.map(ligne).join('\n')}\n\nDîners (prix par portion) :\n${ds.map(ligne).join('\n')}\n\nDéfis de la semaine :\n${hebdos(o.seances).map(k => `${k} : ${HEBDO[k].t}`).join('\n')}` };
 }
 
 async function composer(o, env) {
