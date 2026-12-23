@@ -81,3 +81,9 @@ dialog .ph{aspect-ratio:4/3}
 .jr{display:flow-root}.jr>.ph{float:left;width:72px;height:54px;margin-right:12px}.jr>h3{min-height:54px;align-items:center}
 .st{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;margin:18px 0 0}.st div{display:flex;flex-direction:column}.st dd{margin:0;font:400 26px/1.1 Lilita,sans-serif}.st dt{font-size:14px;color:var(--gris)}
 details{border-top:1px solid var(--trait)}summary{cursor:pointer;padding:13px 0;font-weight:800;min-height:48px}details>div{padding-bottom:14px;display:grid;gap:9px}a{color:var(--or)}
+.att{min-height:calc(100dvh - 96px - env(safe-area-inset-bottom));display:grid;align-content:center;gap:26px;text-align:center}.att svg{width:100%;max-width:340px;margin:auto;overflow:visible}
+.att path{fill:none;stroke-linecap:round;stroke-linejoin:round}.t1{stroke:var(--trait);stroke-width:9}.t2{stroke:var(--rose);stroke-width:9;stroke-dasharray:100;animation:trace 2.8s ease-in-out both}
+.att svg>circle{fill:var(--trait);stroke:#fff;stroke-width:3;animation:etape .3s both}
+.pion{offset-path:path("M30 196L96 178L84 112L158 98L206 150L270 62");offset-rotate:0deg;animation:avance 2.8s ease-in-out both}.pion circle{fill:var(--or);stroke:#fff;stroke-width:4}.pion path{stroke:var(--nuit);stroke-width:4}
+@keyframes trace{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}@keyframes avance{from{offset-distance:0}to{offset-distance:100%}}@keyframes etape{to{fill:var(--rose)}}
+@media(prefers-reduced-motion:reduce){.att *{animation-duration:.01s!important;animation-delay:0s!important}}

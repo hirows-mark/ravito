@@ -8,7 +8,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const typo = h => h.replace(/ ([?!:;»€])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
 const nb = (n, d = 0) => n.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
 const CLE = 'ravito1', VIDE = { v: 1, p: null, progs: [], days: {}, w: {}, ck: {}, rew: {}, code: '', vu: 1 };
-let S = lire(), onglet = 'accueil', jourVu = null, filtre = 'd', nbJours = 3, Q = null, attente = false, parts = 2;
+let S = lire(), onglet = 'accueil', jourVu = null, filtre = 'd', nbJours = 3, Q = null, attente = false, charge = false, parts = 2;
 
 function lire() { try { return { ...structuredClone(VIDE), ...JSON.parse(localStorage.getItem(CLE) || '{}') }; } catch { return structuredClone(VIDE); } }
 function sauve() { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch { dit('Ton téléphone refuse d’enregistrer. Vérifie que tu n’es pas en navigation privée.'); } }
@@ -72,9 +72,17 @@ function options(r, debut) {
   return { non: r.non, aime: r.aime, moins: r.moins, budget: r.budget, temps: r.temps, seances: r.seances, faim: r.faim, whey, libre: (r.libre - D.dte(debut).getDay() + 7) % 7, ...D.portions(r, r.non, whey), graine: 1 + Math.floor(Math.random() * 1e6) };
 }
 function poser(prog) { S.progs = S.progs.filter(p => p.start < prog.start).concat(prog); }
-function lancer() {
+// Le trajet se dessine pendant que les photos du jour se chargent. Le programme est déjà enregistré à ce moment-là.
+const TRACE = 'M30 196L96 178L84 112L158 98L206 150L270 62';
+async function chargement() {
+  charge = true; $('#nav').hidden = true; scrollTo(0, 0);
+  app.innerHTML = `<div class="att" role="status"><svg viewBox="0 0 300 230" aria-hidden="true"><path d="${TRACE}" class="t1"/><path d="${TRACE}" class="t2" pathLength="100"/>${[[30, 196], [96, 178], [84, 112], [158, 98], [206, 150], [270, 62]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="11" style="animation-delay:${(i * .46).toFixed(2)}s"/>`).join('')}<g class="pion"><circle r="21"/><path d="M-6 -10v7a6 6 0 0012 0v-7M0 -10v21"/></g></svg><h1>On réfléchit à tes meilleurs ravitos</h1></div>`;
+  const m = D.menu(S.progs, auj(), opt()); for (const k of [m.b, m.l, m.x, m.d]) new Image().src = `photos/p/${k}.jpg`; new Image().src = `photos/${m.b}.jpg`;
+  await new Promise(f => setTimeout(f, 3400)); charge = false;
+}
+async function lancer() {
   const d = auj(), r = Q.r; r.nom = r.nom.trim(); r.o = options(r, d); S.p = r; S.w[d] ??= r.poids;
-  poser({ start: d, ...D.composer(r.o) }); Q = null; onglet = 'accueil'; jourVu = null; S.ck = {}; sauve(); rendre(); scrollTo(0, 0);
+  poser({ start: d, ...D.composer(r.o) }); Q = null; onglet = 'accueil'; jourVu = null; S.ck = {}; sauve(); await chargement(); rendre(); scrollTo(0, 0);
   if (r.accord) demander();
 }
 async function demander() {
@@ -193,6 +201,7 @@ function profil() {
 const ICO = { accueil: 'M3 11l9-8 9 8v10h-6v-6H9v6H3z', semaine: 'M4 5h16v16H4zM4 10h16M8 2v5M16 2v5', recettes: 'M6 2v8M3 2v5a3 3 0 006 0V2M6 10v12M17 2c-3 2-3 9 0 11v9', courses: 'M2 3h3l3 12h11l2-8H6M9 20h.01M18 20h.01', suivi: 'M3 20h18M5 16l5-6 4 3 6-9', profil: 'M12 12a4.500 4.500 0 100-9 4.500 4.500 0 000 9zM3.500 21c1-4.500 4.500-6 8.500-6s7.500 1.500 8.500 6' };
 const VUES = { accueil, semaine, recettes, courses: listeCourses, suivi, profil };
 function rendre() {
+  if (charge) return;
   if (Q) return questionnaire(); if (!S.p || !S.progs.length) { Q = { i: 0, d: 0, r: base() }; return questionnaire(); }
   app.innerHTML = typo(VUES[onglet]()); $('#nav').hidden = false;
   $('#nav').innerHTML = Object.entries({ accueil: 'Accueil', semaine: 'Semaine', recettes: 'Recettes', courses: 'Courses', suivi: 'Suivi', profil: 'Profil' }).map(([k, t]) => `<button data-a="onglet" data-v="${k}" ${k === onglet ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICO[k]}"/></svg>${t}</button>`).join('');
