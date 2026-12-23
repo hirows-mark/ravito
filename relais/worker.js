@@ -1,20 +1,20 @@
 // Relais entre l'application et Claude. Il garde la clé secrète, vérifie le code d'accès et n'enregistre rien.
 import Anthropic from '@anthropic-ai/sdk';
-import { R, DEFIS, HEBDO, INTERDITS, permis, ingr, macros } from '../site/donnees.js';
+import { R, DEFIS, HEBDO, INTERDITS, hebdos, permis, ingr, macros } from '../site/donnees.js';
 
 const garde = (l, ok, max) => Array.isArray(l) ? [...new Set(l)].filter(x => ok.includes(x)).slice(0, max) : [];
 const parmi = (v, l, d) => l.includes(v) ? v : d;
 export function nettoyer(b) {
   const plats = Object.keys(R).filter(k => R[k].t === 'd');
-  return { non: garde(b?.non, Object.keys(INTERDITS), 10), aime: garde(b?.aime, plats, 20), moins: garde(b?.moins, plats, 20), budget: parmi(b?.budget, [50, 65, 999], 65), temps: parmi(b?.temps, [25, 35, 60], 35), seances: parmi(b?.seances, [0, 1, 2, 3, 4, 5], 3), faim: parmi(b?.faim, ['matin', 'aprem', 'soir', 'varie'], 'varie'), libre: parmi(b?.libre, [0, 1, 2, 3, 4, 5, 6], 5), saison: Number.isInteger(b?.saison) ? Math.min(99, Math.max(1, b.saison)) : 1 };
+  return { non: garde(b?.non, Object.keys(INTERDITS), 10), aime: garde(b?.aime, plats, 20), moins: garde(b?.moins, plats, 20), budget: parmi(b?.budget, [50, 65, 999], 65), temps: parmi(b?.temps, [30, 45, 60], 45), seances: parmi(b?.seances, [0, 1, 2, 3, 4, 5], 3), faim: parmi(b?.faim, ['matin', 'aprem', 'soir', 'varie'], 'varie'), libre: parmi(b?.libre, [0, 1, 2, 3, 4, 5, 6], 5), saison: Number.isInteger(b?.saison) ? Math.min(99, Math.max(1, b.saison)) : 1 };
 }
 
 const obj = p => ({ type: 'object', properties: p, required: Object.keys(p), additionalProperties: false });
 const rep = (n, p, ref) => Object.fromEntries(Array.from({ length: n }, (_, i) => [p + (i + 1), { $ref: '#/$defs/' + ref }]));
-export function schema(ds, ps) {
+export function schema(ds, ps, hs = hebdos(5)) {
   return { ...obj(rep(4, 's', 'semaine')), $defs: {
     jour: obj({ petit_dejeuner: { type: 'string', enum: ps }, diner: { type: 'string', enum: [...ds, 'libre'] }, defi: { type: 'string', enum: Object.keys(DEFIS) }, phrase: { type: 'string' } }),
-    semaine: obj({ conseil: { type: 'string' }, defi_semaine: { type: 'string', enum: Object.keys(HEBDO) }, ...rep(7, 'j', 'jour') }),
+    semaine: obj({ conseil: { type: 'string' }, defi_semaine: { type: 'string', enum: hs }, ...rep(7, 'j', 'jour') }),
   } };
 }
 
@@ -31,8 +31,9 @@ Règles de composition :
 - Propose un poisson une fois par semaine si le catalogue le permet.
 - Respecte le budget et le temps de cuisine. Avec un budget serré, privilégie les plats les moins chers.
 - Si la faim vient le matin, choisis surtout des petits-déjeuners aux œufs ou au fromage blanc.
-- Varie les petits-déjeuners. N'utilise pas deux fois le même défi dans une semaine.
-- Ne choisis le défi hebdomadaire « seance » que si la personne fait au moins 3 séances.
+- Varie les petits-déjeuners. N'utilise pas deux fois la même mission dans une semaine, et alterne marche, renforcement et mobilité.
+- Semaines s1 et s2 : uniquement des missions de niveau 1. Semaines s3 et s4 : mélange les niveaux 1 et 2.
+- Toutes les recettes se cuisinent à l'Air Fryer. Seuls les pâtes et le riz cuisent à l'eau.
 
 Règles d'écriture :
 - Français simple, tutoiement, ton chaleureux d'un grand frère. Sans émoji, sans tiret long.
@@ -43,7 +44,7 @@ Règles d'écriture :
 export function demande(o) {
   const ds = permis('d', o.non), ps = permis('p', o.non), ligne = k => `${k} : ${R[k].n}, ${R[k].g || 'petit-déjeuner'}, ${R[k].m} min, ${macros(ingr(k, { non: o.non })).e.toFixed(2)} €`;
   const dire = { 50: 'serré', 65: 'moyen', 999: 'libre' }, faim = { matin: 'le matin', aprem: "l'après-midi", soir: 'le soir', varie: 'à des moments variables' };
-  return { ds, ps, texte: `Saison ${o.saison}.\nPlats aimés : ${o.aime.filter(k => ds.includes(k)).join(', ') || 'aucun en particulier'}.\nPlats écartés : ${o.moins.filter(k => ds.includes(k)).join(', ') || 'aucun'}.\nBudget : ${dire[o.budget]}. Temps de cuisine le soir : ${o.temps === 60 ? 'peu importe' : o.temps + ' min'}. Séances de sport : ${o.seances} par semaine. Faim surtout ${faim[o.faim]}.\nDîner libre : jour j${o.libre + 1} de chaque semaine.\n\nPetits-déjeuners :\n${ps.map(ligne).join('\n')}\n\nDîners (prix par portion) :\n${ds.map(ligne).join('\n')}\n\nDéfis du jour :\n${Object.entries(DEFIS).map(([k, t]) => `${k} : ${t}`).join('\n')}\n\nDéfis de la semaine :\n${Object.entries(HEBDO).map(([k, h]) => `${k} : ${h.t}`).join('\n')}` };
+  return { ds, ps, texte: `Saison ${o.saison}.\nPlats aimés : ${o.aime.filter(k => ds.includes(k)).join(', ') || 'aucun en particulier'}.\nPlats écartés : ${o.moins.filter(k => ds.includes(k)).join(', ') || 'aucun'}.\nBudget : ${dire[o.budget]}. Temps de cuisine le soir : ${o.temps === 60 ? 'peu importe' : o.temps + ' min'}. Séances de sport : ${o.seances} par semaine. Faim surtout ${faim[o.faim]}.\nDîner libre : jour j${o.libre + 1} de chaque semaine.\n\nPetits-déjeuners :\n${ps.map(ligne).join('\n')}\n\nDîners (prix par portion) :\n${ds.map(ligne).join('\n')}\n\nMissions physiques du jour :\n${Object.entries(DEFIS).map(([k, x]) => `${k} (niveau ${x.n}) : ${x.t}`).join('\n')}\n\nDéfis de la semaine :\n${hebdos(o.seances).map(k => `${k} : ${HEBDO[k].t}`).join('\n')}` };
 }
 
 async function composer(o, env) {
@@ -52,7 +53,7 @@ async function composer(o, env) {
   const r = await client.beta.messages.create({
     model: 'claude-opus-5-6', max_tokens: 16000, thinking: { type: 'adaptive' },
     betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
-    output_config: { effort: 'medium', format: { type: 'json_schema', schema: schema(ds, ps) } },
+    output_config: { effort: 'medium', format: { type: 'json_schema', schema: schema(ds, ps, hebdos(o.seances)) } },
     system: CONSIGNE, messages: [{ role: 'user', content: texte }],
   });
   if (r.stop_reason !== 'end_turn') { console.error('arrêt', r.stop_reason); return { erreur: 'Claude n’a pas pu composer ce mois. Réessaie dans quelques minutes.' }; }
@@ -75,7 +76,7 @@ export default {
     if (req.method !== 'POST') return non('Méthode refusée.', 405);
     if (!env.ANTHROPIC_API_KEY || !env.CODE_ACCES) return non('Le relais n’est pas encore configuré.', 503);
     if (env.LIMITE && !(await env.LIMITE.limit({ key: req.headers.get('cf-connecting-ip') || 'x' })).success) return non('Trop de demandes. Attends une minute.', 429);
-    if (!(await memeCode(req.headers.get('x-code') || '', env.CODE_ACCES))) return non('Code d’accès refusé. Vérifie-le dans Suivi, puis Réglages.', 401);
+    if (!(await memeCode(req.headers.get('x-code') || '', env.CODE_ACCES))) return non('Code d’accès refusé. Vérifie-le dans Profil, puis Réglages.', 401);
     const brut = await req.text(); if (brut.length > 4000) return non('Demande trop longue.', 413);
     let o; try { o = nettoyer(JSON.parse(brut)); } catch { return non('Demande illisible.', 400); }
 

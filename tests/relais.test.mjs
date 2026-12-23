@@ -5,7 +5,7 @@ import relais, { nettoyer, schema } from '../relais/worker.js';
 import { composer, verifier, portions } from '../site/donnees.js';
 
 let recu, mode = 'ok';
-const mois = s => { const v = s.$defs, j = { petit_dejeuner: v.jour.properties.petit_dejeuner.enum[0], diner: v.jour.properties.diner.enum[0], defi: 'marche', phrase: 'Bravo.' }, w = { conseil: 'Cuisine en double.', defi_semaine: 'eau', ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map(i => ['j' + i, j])) }; return { s1: w, s2: w, s3: w, s4: w }; };
+const mois = s => { const v = s.$defs, j = { petit_dejeuner: v.jour.properties.petit_dejeuner.enum[0], diner: v.jour.properties.diner.enum[0], defi: 'marche', phrase: 'Bravo.' }, w = { conseil: 'Cuisine en double.', defi_semaine: 'bouge', ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map(i => ['j' + i, j])) }; return { s1: w, s2: w, s3: w, s4: w }; };
 const faux = http.createServer((q, r) => { let b = ''; q.on('data', d => b += d).on('end', () => { recu = { corps: JSON.parse(b), tetes: q.headers }; r.setHeader('content-type', 'application/json');
   if (mode === 'cle') { r.statusCode = 401; return r.end('{"type":"error","error":{"type":"authentication_error","message":"x"}}'); }
   r.end(JSON.stringify({ id: 'm', type: 'message', role: 'assistant', model: 'claude-opus-5-6', stop_reason: mode === 'refus' ? 'refusal' : 'end_turn', content: mode === 'refus' ? [] : [{ type: 'text', text: JSON.stringify(mois(recu.corps.output_config.format.schema)) }], usage: { input_tokens: 1, output_tokens: 1 } })); }); });

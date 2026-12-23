@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import * as D from '../site/donnees.js';
+import { CREDITS } from '../site/credits.js';
 
 // Profil fictif
 const P = { sexe: 'h', age: 30, taille: 180, poids: 130, but: 100, travail: 'assis', seances: 4 };
@@ -39,7 +41,7 @@ test('un petit budget coûte moins cher', () => { const c = b => { const o = opt
 
 test('un programme reçu est nettoyé', () => {
   const o = opt(['poisson']), s = D.composer(o), j = { petit_dejeuner: 'bowl', diner: 'saumon', defi: 'xx', phrase: 'a'.repeat(500) }, b = { semaines: Array.from({ length: 4 }, () => ({ conseil: 'ok', defi_semaine: 'zz', jours: Array.from({ length: 7 }, () => ({ ...j })) })) };
-  const v = D.verifier(b, s, o); assert.ok(v.sem.every(w => w.j.every((x, i) => x.d !== 'saumon' && (i === 5) === (x.d === 'libre') && D.DEFIS[x.c] && x.m.length <= 130) && D.HEBDO[w.h])); assert.equal(D.verifier({ semaines: [] }, s, o), null); assert.equal(D.verifier(null, s, o), null);
+  const v = D.verifier(b, s, o); assert.ok(v.sem.every(w => w.j.every((x, i) => x.d !== 'saumon' && (i === 5) === (x.d === 'libre') && D.DEFIS[x.c] && x.m.length <= 130) && !D.HEBDO[w.h].vieux)); assert.equal(D.verifier({ semaines: [] }, s, o), null); assert.equal(D.verifier(null, s, o), null);
 });
 
 test('XP d’une semaine parfaite, plafond des séances et série', () => {
@@ -61,3 +63,14 @@ test('les courses couvrent les repas de la période', () => {
   for (let i = 0; i < 7; i++) { const m = D.menu(p, D.plus('2026-03-02', i), o); for (const k of [m.b, m.l, 'dessert', m.x, m.d]) for (const [f, g] of D.ingr(k, o)) besoin[f] = (besoin[f] || 0) + g; }
   for (const f in besoin) assert.ok(c[f] >= besoin[f], f);
 });
+
+test('missions physiques : douces au début, sans doublon dans la semaine', () => {
+  for (const seances of [0, 2, 5]) { const pr = D.composer(opt([], { seances })); pr.sem.forEach((s, w) => { assert.equal(new Set(s.j.map(j => j.c)).size, 7); assert.ok(s.j.every(j => D.DEFIS[j.c] && (w > 1 || D.DEFIS[j.c].n === 1))); assert.ok(D.hebdos(seances).includes(s.h), s.h); }); }
+});
+test('un ancien programme est converti sans perdre d’XP', () => {
+  const p = { start: '2026-03-02', ...D.composer(opt()) }, days = {}; p.sem.forEach((s, w) => { s.h = ['eau', 'bilan', 'matin', 'maison'][w]; s.j.forEach(j => j.c = 'ancien'); });
+  for (let i = 0; i < 9; i++) days[D.plus(p.start, i)] = { m: { 0: 1, 1: 1, 2: 1 }, e: 8, b: 1, c: 1 }; const a = D.plus(p.start, 8), av = D.bilan([p], days, a).xp; D.migrer([p], days, a, 4);
+  assert.equal(D.bilan([p], days, a).xp, av); assert.ok(p.sem.every(s => s.j.every(j => D.DEFIS[j.c]))); assert.equal(p.sem[0].h, 'eau'); assert.ok(p.sem.slice(1).every(s => !D.HEBDO[s.h].vieux));
+});
+test('chaque recette cuite passe par l’Air Fryer', () => { for (const [k, r] of Object.entries(D.R)) if (r.t !== 'x') { assert.ok(r.a?.length, k); assert.ok(r.s.some(x => x.includes('Air Fryer')), k); assert.ok(!r.s.some(x => /poêle|micro-ondes/i.test(x)), k); } });
+test('chaque plat a sa photo, sa vignette et son crédit', () => { for (const k of [...Object.keys(D.R), 'libre']) { assert.equal(CREDITS[k]?.length, 3, k); for (const d of ['', 'p/']) assert.ok(existsSync(new URL(`../site/photos/${d}${k}.jpg`, import.meta.url)), d + k); } });

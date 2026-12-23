@@ -1,22 +1,4 @@
-// Dessins SVG : assiettes composées selon les quantités, et carte de la semaine.
-const D = { poulet: ['#d98a3a', '#f0b160', 'b'], boeuf: ['#7a4027', '#9b5a3a', 'c'], saumon: ['#f08a66', '#f8b096', 'b'], thon: ['#c98f7c', '#e3b5a5', 'b'], pdt: ['#e9b640', '#f8d877', 'b'], crud: ['#5da544', '#e0452f', 'l'], banane: ['#f2d875', '#fff0b0', 'c'], pomme: ['#c93a2b', '#f6e7bd', 'b'], fb: ['#e3e0d6', '#fff', 'c'], soja: ['#e3e0d6', '#fff', 'c'], oeuf: ['#fff6df', '#f6b221', 'o'], mozza: ['#f3e9d0', '#fff', 'c'], leg: ['#4d9a3f', '#8cc95a', 'l'], pates: ['#edcb72', '#fae3a0', 'b'], riz: ['#ded8c5', '#fff', 'b'], bun: ['#c98235', '#eab468', 'c'], pain: ['#b97a3c', '#dba868', 'c'], wrap: ['#e5c48d', '#f5dfb4', 'c'], hr: ['#7d2430', '#a83c48', 'c'], lent: ['#d9702f', '#f09a55', 'c'], coco: ['#f1ecdf', '#fff', 'c'], avoine: ['#d9b98a', '#f0d9b2', 'c'], am: ['#a5683a', '#c98d5a', 'b'], tour: ['#8c8574', '#bdb5a0', 'b'], tom: ['#c5331f', '#e2573f', 'c'], choco: ['#4a2a1c', '#6d4430', 'b'], whey: ['#d8b27c', '#eccfa3', 'c'] };
-let uid = 0;
-export function assiette(ingr, sauce) {
-  const C = 180, RR = 138, id = 'a' + ++uid; let h = '<circle cx="186" cy="190" r="168" opacity=".25"/><circle cx="180" cy="180" r="168" fill="#fff"/><circle cx="180" cy="180" r="146" fill="#f1efe9"/>';
-  const p = (ingr || []).filter(([f, g]) => D[f] && g >= 25 && !(sauce && (f === 'fb' || f === 'soja')) && !(f === 'oeuf' && g < 100)), tot = p.reduce((a, x) => a + Math.max(x[1], 70), 0);
-  if (!p.length) return `<svg viewBox="0 0 360 360" aria-hidden="true">${h}<text x="180" y="176" text-anchor="middle" font-family="Lilita" font-size="38" fill="#1d2b36">À toi</text><text x="180" y="216" text-anchor="middle" font-family="Lilita" font-size="38" fill="#1d2b36">de choisir</text></svg>`;
-  let a = -Math.PI / 2, sd = 7; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647;
-  p.forEach(([f, g], n) => {
-    const w = Math.min(Math.max(g, 70) / tot * Math.PI * 2, Math.PI * 1.9999), b = a + w, [c1, c2, sh] = D[f], P = t => `${C + RR * Math.cos(t)} ${C + RR * Math.sin(t)}`, d = `M${C} ${C}L${P(a)}A${RR} ${RR} 0 ${w > Math.PI ? 1 : 0} 1 ${P(b)}Z`;
-    h += `<clipPath id="${id}${n}"><path d="${d}"/></clipPath><g clip-path="url(#${id}${n})"><path d="${d}" fill="${c1}"/>`;
-    for (let j = 0; j < Math.round(w * 13); j++) { const t = a + w * rnd(), q = 26 + (RR - 30) * Math.sqrt(rnd()), x = +(C + q * Math.cos(t)).toFixed(1), y = +(C + q * Math.sin(t)).toFixed(1), z = Math.round(rnd() * 180), o = (.55 + rnd() * .45).toFixed(2);
-      h += sh === 'c' || sh === 'o' ? `<circle cx="${x}" cy="${y}" r="${sh === 'o' ? 15 : 9}" fill="${c2}" opacity="${o}"/>` : `<rect x="${x - 15}" y="${y - 5}" width="${sh === 'l' ? 22 : 30}" height="${sh === 'l' ? 12 : 10}" rx="${sh === 'l' ? 6 : 4}" fill="${c2}" opacity="${o}" transform="rotate(${z} ${x} ${y})"/>`; }
-    h += `</g><path d="${d}" fill="none" stroke="#f1efe9" stroke-width="6"/>`; a = b;
-  });
-  if (sauce) h += '<circle cx="180" cy="180" r="42" fill="#fff"/><circle cx="180" cy="180" r="34" fill="#eceae2"/><circle cx="172" cy="174" r="4" fill="#5da544"/><circle cx="188" cy="186" r="4" fill="#5da544"/><circle cx="184" cy="168" r="3" fill="#5da544"/>';
-  return `<svg viewBox="0 0 360 360" aria-hidden="true">${h}</svg>`;
-}
-
+// Carte SVG de la semaine.
 const ROUTES = [
   [[42, 300], [104, 286], [92, 224], [160, 212], [218, 262], [282, 200], [318, 128]],
   [[40, 140], [112, 128], [128, 196], [70, 246], [150, 296], [228, 250], [312, 284]],
