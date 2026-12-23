@@ -1,0 +1,17 @@
+name = "ravito-relais"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ORIGINE = "https://hirows-mark.github.io"
+
+# Deux demandes par minute au plus pour une même connexion.
+[[ratelimits]]
+name = "LIMITE"
+namespace_id = "1100"
+simple = { limit = 2, period = 60 }
+
+# Secrets à saisir toi-même, jamais dans ce fichier :
+#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put CODE_ACCES
